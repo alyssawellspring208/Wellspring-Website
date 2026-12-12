@@ -448,7 +448,7 @@
   var calReady=false;
   function loadCal(){
     if(calReady) return; calReady=true; var slot=$('[data-cal-slot]',qz);
-    function init(){ window.Calendly.initInlineWidget({url:qz.getAttribute('data-cal')+'?hide_gdpr_banner=1&primary_color=61bd65',parentElement:slot,prefill:{name:((ans.firstName||'')+' '+(ans.lastName||'')).trim(),email:ans.email||''}}); }
+    function init(){ window.Calendly.initInlineWidget({url:qz.getAttribute('data-cal')+'?hide_gdpr_banner=1&primary_color=61bd65&hide_event_type_details=1',parentElement:slot,prefill:{name:((ans.firstName||'')+' '+(ans.lastName||'')).trim(),email:ans.email||''}}); }
     if(window.Calendly){ init(); noScroll(); return; }
     var s=d.createElement('script'); s.src='https://assets.calendly.com/assets/external/widget.js'; s.async=true; s.onload=function(){ init(); noScroll(); };
     s.onerror=function(){ slot.innerHTML='<p class="qz-calfail">The calendar did not load. <a href="'+qz.getAttribute('data-cal')+'" target="_blank" rel="noopener">Open it in a new tab</a>.</p>'; };
@@ -464,6 +464,16 @@
     var tp=$('.qz-thanks p',qz); if(tp) tp.textContent=underMin?THANKS_MIN:THANKS_ACC;
     done=ans.qualified==='yes'?'cal':'thanks'; show(done); if(done==='cal') loadCal();
   }
+  /* booking calendar: size the iframe to the height Calendly reports (calendly.page_height), so it has no inner scroll and no empty band */
+  addEventListener('message',function(e){
+    if(!e.origin||e.origin.indexOf('calendly.com')<0) return;
+    var d=e.data; if(!d||d.event!=='calendly.page_height'||!d.payload) return;
+    var h=parseInt(d.payload.height,10); if(!(h>300)) return;
+    [].forEach.call(document.querySelectorAll('[data-cal-slot], .fb-cal'),function(slot){
+      slot.style.height=h+'px'; slot.style.minHeight='0';
+      [].forEach.call(slot.querySelectorAll('.calendly-inline-widget, iframe'),function(el){ el.style.height=h+'px'; el.style.minHeight='0'; if(el.tagName==='IFRAME') el.setAttribute('scrolling','no'); });
+    });
+  });
   /* after a booking, go to the thank-you page */
   addEventListener('message',function(e){ if(e.origin&&e.origin.indexOf('calendly.com')>-1&&e.data&&e.data.event==='calendly.event_scheduled'){ var t=(qz&&qz.getAttribute('data-thanks'))||(d.querySelector('[data-thanks]')||{}).getAttribute&&d.querySelector('[data-thanks]').getAttribute('data-thanks'); if(t) setTimeout(function(){location.href=t},900); } });
   d.addEventListener('click',function(e){

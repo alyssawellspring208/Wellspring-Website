@@ -787,3 +787,22 @@ html.ws-lock{overflow:hidden}
 .fb-cal .calendly-inline-widget{height:820px!important}
 .fb-cal iframe{height:820px;border:0}
 @media (max-width:1000px){.fb-cal{min-height:900px}.fb-cal .calendly-inline-widget{height:900px!important}.fb-cal iframe{height:900px}}
+
+/* ===== Booking step: two columns on desktop/tablet, calendar sized to its content (Dec 2026) ===== */
+/* fallback heights (used until Calendly reports its height): calendar content with the event-details header hidden */
+.qz-cal,.qz-cal .calendly-inline-widget,.qz-cal iframe{height:820px}
+@media (max-width:899px){.qz-cal,.qz-cal .calendly-inline-widget,.qz-cal iframe{height:820px}}
+.fb-cal,.fb-cal .calendly-inline-widget,.fb-cal iframe{min-height:0;height:820px}
+.fb-cal .calendly-inline-widget{height:820px!important}
+@media (min-width:900px){
+  /* wider modal on the booking step only */
+  .qz.wide .qz-card{width:min(1200px,100%)}
+  .qz.wide .qz-body{padding:12px 16px}
+  .qz-calstep.on{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;align-items:start}
+  .qz-calstep .qz-ok{grid-column:1;grid-row:2;flex-direction:column;align-items:flex-start;gap:1.1rem;margin:0 0 1rem}
+  .qz-calstep .qz-ok b{width:52px;height:52px;font-size:1.35rem}
+  .qz-calstep .qz-ok h3{font-size:clamp(1.5rem,2vw,1.9rem);line-height:1.15}
+  .qz-calstep .qz-sub{grid-column:1;grid-row:3;margin:0 0 1.2rem;font-size:1rem}
+  .qz-calstep .qz-legal{grid-column:1;grid-row:4;margin:0;padding-top:1.1rem;border-top:1px solid var(--line-d)}
+  .qz-calstep .qz-cal{grid-column:2;grid-row:1 / -1;align-self:center}
+}
