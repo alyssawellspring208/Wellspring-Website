@@ -774,3 +774,16 @@ html.ws-lock{overflow:hidden}
 .qz-calfail{margin:0;padding:2rem;text-align:center;color:var(--text)}
 .qz-calfail a{color:var(--teal)}
 .pvm-body.doc{max-width:none}
+
+/* ===== Funnel fixes (Dec 2026) ===== */
+/* privacy pop-up above the questionnaire pop-up (both were z-index 200, and the questionnaire comes later in the page) */
+.ws-modal.pvm{z-index:320}
+/* booking step in the questionnaire: one scroll only. The Calendly iframe is tall enough for its content; only the modal body scrolls. */
+.qz-cal{min-height:0;overflow:hidden}
+.qz-cal .calendly-inline-widget,.qz-cal iframe{width:100%;height:1060px;min-height:0;border:0;overflow:hidden}
+@media (max-width:1000px){.qz-cal .calendly-inline-widget,.qz-cal iframe{height:1180px}}
+/* book page calendar: tall enough for Calendly's content, no inner scroll */
+.fb-cal{min-height:820px;overflow:hidden}
+.fb-cal .calendly-inline-widget{height:820px!important}
+.fb-cal iframe{height:820px;border:0}
+@media (max-width:1000px){.fb-cal{min-height:900px}.fb-cal .calendly-inline-widget{height:900px!important}.fb-cal iframe{height:900px}}
