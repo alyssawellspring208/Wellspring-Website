@@ -58,7 +58,7 @@
       <div class="fb-card enter">
         <!-- CALENDAR: Calendly inline widget. After a booking, the page goes to the thank-you page. -->
         <div class="fb-slot fb-cal" data-thanks="/investors/thank-you/">
-          <div class="calendly-inline-widget" data-url="https://calendly.com/d/dt9v-gcf-ykq/wellspring-wellness-investor-introduction?hide_gdpr_banner=1&amp;primary_color=61bd65" style="min-width:320px;height:820px;"></div>
+          <div class="calendly-inline-widget" data-url="https://calendly.com/d/dt9v-gcf-ykq/wellspring-wellness-investor-introduction?hide_gdpr_banner=1&amp;primary_color=61bd65&amp;hide_event_type_details=1" style="min-width:320px;height:820px;"></div>
           <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
         </div>
         <p class="fn-small">Need to change or cancel? Use the link in your confirmation email.</p>
@@ -214,6 +214,18 @@
 <script>
 /* booking calendar: no inner scroll; the page scrolls */
 (function(){ var n=0; (function f(){ var i=document.querySelector('.fb-cal iframe'); if(i){ i.setAttribute('scrolling','no'); return; } if(n++<100) setTimeout(f,150); })(); })();
+</script>
+<script>
+  /* booking calendar: size the iframe to the height Calendly reports (calendly.page_height), so it has no inner scroll and no empty band */
+  addEventListener('message',function(e){
+    if(!e.origin||e.origin.indexOf('calendly.com')<0) return;
+    var d=e.data; if(!d||d.event!=='calendly.page_height'||!d.payload) return;
+    var h=parseInt(d.payload.height,10); if(!(h>300)) return;
+    [].forEach.call(document.querySelectorAll('[data-cal-slot], .fb-cal'),function(slot){
+      slot.style.height=h+'px'; slot.style.minHeight='0';
+      [].forEach.call(slot.querySelectorAll('.calendly-inline-widget, iframe'),function(el){ el.style.height=h+'px'; el.style.minHeight='0'; if(el.tagName==='IFRAME') el.setAttribute('scrolling','no'); });
+    });
+  });
 </script>
 </body>
 </html>
