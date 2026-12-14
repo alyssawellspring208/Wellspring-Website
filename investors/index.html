@@ -345,8 +345,8 @@
 </div>
 
 <!-- QUALIFY pop-up: every "Book a call" with data-qualify opens it. Questions, then the Calendly calendar.
-     LEADS: set data-endpoint on #ws-qz to a GHL Workflow Inbound Webhook URL to save answers to the CRM (empty = nothing is sent). -->
-<div class="ws-modal qz" id="ws-qz" role="dialog" aria-modal="true" aria-labelledby="qz-title" data-endpoint="" data-cal="https://calendly.com/d/dt9v-gcf-ykq/wellspring-wellness-investor-introduction" data-thanks="/investors/thank-you/" hidden>
+     LEADS: data-endpoint on #ws-qz = the Google Apps Script web app URL of the shared lead sheet (empty = nothing is sent). -->
+<div class="ws-modal qz" id="ws-qz" role="dialog" aria-modal="true" aria-labelledby="qz-title" data-endpoint="https://script.google.com/macros/s/AKfycbyXJ9vcxGzqBohNhW5fGaZYLTwiIWXT4-jqHhkMSpEO00w1b1CEYMQBCgDEU_AFA_7H/exec" data-cal="https://calendly.com/d/dt9v-gcf-ykq/wellspring-wellness-investor-introduction" data-thanks="/investors/thank-you/" hidden>
   <div class="ws-mcard qz-card">
     <div class="qz-head"><span class="qz-brand"><img src="/investors/assets/img/wellspring-logo-mark.png" alt="" width="26" height="30"><b>WellSpring</b></span><button class="ws-x" type="button" data-qz-close aria-label="Close">&times;</button></div>
     <div class="qz-prog" aria-hidden="true"><i></i></div>
@@ -443,8 +443,12 @@
       i.setAttribute('aria-invalid',bad?'true':'false'); if(bad&&ok){ok=false;msg=i.type==='email'?'Please enter a valid email, like name@example.com.':i.type==='tel'?'Please enter a valid phone number.':'Please fill in every field.'} if(!bad) ans[i.name]=v; });
     var e=$('.qz-err',st); if(e) e.textContent=msg; return ok;
   }
-  function send(){ var ep=qz.getAttribute('data-endpoint'); if(!ep) return; ans.page='WellSpring December note';
-    try{ fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ans)}); }catch(e){} }
+  /* LEADS: every answer is saved as it is given (one row per visitor, updated in place) to the Google Sheet web app in data-endpoint */
+  var SID=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase();
+  function send(status){ var ep=qz.getAttribute('data-endpoint'); if(!ep||!ans.email) return;
+    var p={sid:SID,status:status||'In progress',lastStep:cur,page:'WellSpring December note',url:location.href.split('#')[0],referrer:d.referrer||''};
+    for(var k in ans) if(ans.hasOwnProperty(k)) p[k]=ans[k];
+    try{ fetch(ep,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}); }catch(e){} }
   var calReady=false;
   function loadCal(){
     if(calReady) return; calReady=true; var slot=$('[data-cal-slot]',qz);
@@ -460,7 +464,7 @@
   function finish(){
     [].forEach.call(qz.querySelectorAll('[data-fname]'),function(n){n.textContent=ans.firstName||'there'});
     var underMin=ans.amount==='Under $50,000';
-    ans.qualified=(ans.accredited==='Not yet'||underMin)?'no':'yes'; send();
+    ans.qualified=(ans.accredited==='Not yet'||underMin)?'no':'yes'; send(ans.qualified==='yes'?'Finished: shown calendar':'Finished: not eligible');
     var tp=$('.qz-thanks p',qz); if(tp) tp.textContent=underMin?THANKS_MIN:THANKS_ACC;
     done=ans.qualified==='yes'?'cal':'thanks'; show(done); if(done==='cal') loadCal();
   }
@@ -475,7 +479,7 @@
     });
   });
   /* after a booking, go to the thank-you page */
-  addEventListener('message',function(e){ if(e.origin&&e.origin.indexOf('calendly.com')>-1&&e.data&&e.data.event==='calendly.event_scheduled'){ var t=(qz&&qz.getAttribute('data-thanks'))||(d.querySelector('[data-thanks]')||{}).getAttribute&&d.querySelector('[data-thanks]').getAttribute('data-thanks'); if(t) setTimeout(function(){location.href=t},900); } });
+  addEventListener('message',function(e){ if(e.origin&&e.origin.indexOf('calendly.com')>-1&&e.data&&e.data.event==='calendly.event_scheduled'){ if(qz) send('Booked a call'); var t=(qz&&qz.getAttribute('data-thanks'))||(d.querySelector('[data-thanks]')||{}).getAttribute&&d.querySelector('[data-thanks]').getAttribute('data-thanks'); if(t) setTimeout(function(){location.href=t},900); } });
   d.addEventListener('click',function(e){
     var t=e.target.closest?e.target:null; if(!t) return;
     if(t.closest('[data-privacy]')&&pv){ e.preventDefault(); pvBody.scrollTop=0; openM(pv); return; }
@@ -485,9 +489,9 @@
     if(t===qz||t.closest('[data-qz-close]')){ closeM(qz); return; }
     if(t.closest('[data-qz-back]')){ if(hist.length) show(hist.pop(),true); return; }
     var st=t.closest('.qz-step'); if(!st) return; var k=st.getAttribute('data-q');
-    if(t.closest('[data-next]')){ if(check(st)) show(ORDER[ORDER.indexOf(k)+1]); return; }
+    if(t.closest('[data-next]')){ if(check(st)){ show(ORDER[ORDER.indexOf(k)+1]); send(); } return; }
     if(t.closest('[data-finish]')){ if(check(st)) finish(); return; }
-    var o=t.closest('.qz-opt'); if(o){ [].forEach.call(st.querySelectorAll('.qz-opt'),function(x){x.classList.toggle('pick',x===o)}); ans[k]=o.getAttribute('data-v'); setTimeout(function(){ var nx=ORDER[ORDER.indexOf(k)+1]; if(nx) show(nx); else finish(); },220); }
+    var o=t.closest('.qz-opt'); if(o){ [].forEach.call(st.querySelectorAll('.qz-opt'),function(x){x.classList.toggle('pick',x===o)}); ans[k]=o.getAttribute('data-v'); setTimeout(function(){ var nx=ORDER[ORDER.indexOf(k)+1]; if(nx){ show(nx); send(); } else finish(); },220); }
   });
   if(qz) qz.addEventListener('change',function(e){ var st=e.target.closest('.qz-step'), er=st&&st.querySelector('.qz-err'); if(er) er.textContent=''; });
   if(pvBody) pvBody.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#pv-"]'); if(!a) return; e.preventDefault(); var x=pvBody.querySelector(a.getAttribute('href')); if(x) pvBody.scrollTo({top:x.offsetTop-12,behavior:'smooth'}); });
