@@ -2,104 +2,87 @@
 layout: null
 ---
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Journal | WellSpring Health &amp; Wellness</title>
-<meta name="description" content="Research-informed articles on women's and men's health from WellSpring.">
-<meta property="og:title" content="Journal | WellSpring Health &amp; Wellness">
-<meta property="og:description" content="Research-informed articles on women's and men's health from WellSpring.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0B4450">
-<link rel="icon" type="image/svg+xml" href="../assets/img/mark.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;family=Mrs+Saint+Delafield&amp;display=swap">
-<link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap topbar-in">
-<span>Coming soon: Pensacola, Birmingham, Doral &amp; Coral Gables</span>
-<a href="mailto:randy@wellspringhealthclinic.com">randy@wellspringhealthclinic.com</a>
-</div></div>
-<div class="stage">
-<header class="site-header"><div class="wrap header-in">
-<a class="brand" href="../index.html"><img src="../assets/img/logo-white.png" alt="WellSpring Health &amp; Wellness, home" width="150" height="65"></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><span class="sr">Menu</span></button>
-<nav id="site-nav" class="site-nav" aria-label="Main">
-<a href="../about/index.html">About</a>
-<a href="../services/index.html">Services</a>
-<a href="../research/index.html">Research</a>
-<a href="../journal/index.html" aria-current="page">Journal</a>
-<a class="btn btn-primary btn-sm" href="../index.html#waitlist">Join the waitlist</a>
-</nav>
-</div></header>
-<section class="page-hero" style="--img:url('https://images.unsplash.com/photo-1761092409160-590d57eb0aaf?auto=format&fit=crop&w=2000&q=70')">
-<div class="wrap">
-<h1>Journal</h1>
-<p class="lede">Research and practical perspectives on long-term health and wellness.</p>
-</div></section></div>
-<main id="main">
-<section class="band on-cream">
-<div class="wrap center-head"><p class="script">The WellSpring Journal</p><h2>Health insights for women and men</h2><p>Read research-informed articles on preventive care and questions that matter to your health over time.</p></div>
-<div class="wrap posts">
-{% assign unique_posts = site.posts | uniq: 'title' %}
-{% for post in unique_posts %}
-<article class="post-card"><a class="card-link" href="{{ post.url | relative_url }}">
-{% if post.image %}<div class="photo" role="img" aria-label="{{ post.image_alt | default: post.title | escape }}" style="--img:url('{{ post.image | escape }}')"></div>{% endif %}
-<p class="meta">{{ post.date | date: '%B %-d, %Y' }}{% if post.author %} | By {{ post.author | escape }}{% endif %}</p>
-<h3>{{ post.title | escape }}</h3><p class="muted">{{ post.summary | escape }}</p>
-</a></article>
-{% endfor %}
-<article class="post-card"><a class="card-link" href="../journal/womens-health-gap/index.html">
-<div class="photo" role="img" aria-label="A smiling woman in a gray cardigan" style="--img:url('https://images.unsplash.com/photo-1616286608358-0e1b143f7d2f?auto=format&fit=crop&w=1400&q=70')"></div>
-<p class="meta">October 28, 2026. 4 min read</p><h3>The women's health gap starts in the mid-30s</h3>
-<p class="muted">Women spend more of their lives in poor health than men, and much of that gap opens in midlife. This post covers the research and how earlier care works.</p>
-</a></article><article class="post-card"><a class="card-link" href="../journal/aging-you-can-see/index.html">
-<div class="photo" role="img" aria-label="A woman in a white sweater with her hand to her face" style="--img:url('https://images.unsplash.com/photo-1728507523243-625ed7c61308?auto=format&fit=crop&w=1400&q=70')"></div>
-<p class="meta">October 28, 2026. 4 min read</p><h3>What visible aging says about your health</h3>
-<p class="muted">How old you look can carry information about your health. This post covers the studies and the habits that protect both your skin and your long-term health.</p>
-</a></article></div></section>
-<section class="band on-forest tight"><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,46 C220,88 520,8 760,34 C1000,60 1220,20 1440,42 L1440,80 L0,80 Z"/></svg>
-<div class="wrap cta"><p class="script">Get early access</p><h2>Be first to know when we open</h2>
-<p>Join the waitlist for updates on our upcoming locations.</p><a class="btn btn-light" href="../index.html#waitlist">Join the waitlist</a></div>
-</section></main>
-<footer class="site-footer"><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,30 C260,2 540,70 820,44 C1080,20 1270,60 1440,32 L1440,80 L0,80 Z"/></svg>
-<div class="wrap">
-<div class="foot-grid">
-<div>
-<img src="../assets/img/logo-white.png" alt="WellSpring Health &amp; Wellness" width="170" height="73">
-<p>Live Well. Age Strong. Thrive Longer.</p>
-</div>
-<div>
-<h3>Locations</h3>
-<ul><li>Coming soon</li><li>Pensacola, Florida</li><li>Birmingham, Alabama</li><li>Doral, Florida</li><li>Coral Gables, Florida</li></ul>
-</div>
-<div>
-<h3>Contact</h3>
-<ul><li><a href="mailto:randy@wellspringhealthclinic.com">randy@wellspringhealthclinic.com</a></li><li><a href="../index.html#waitlist">Join the waitlist</a></li></ul>
-</div>
-<div>
-<h3>Pages</h3>
-<ul>
-<li><a href="../about/index.html">About</a></li>
-<li><a href="../services/index.html">Services</a></li>
-<li><a href="../research/index.html">Research</a></li>
-<li><a href="../journal/index.html">Journal</a></li>
-<li><a href="../privacy/index.html">Privacy</a></li>
-</ul>
-</div>
-</div>
-<div class="foot-bottom">
-<p>Information on this site is general and is not medical advice. WellSpring services require an evaluation by a licensed clinician, and results vary by person.</p>
-<p>&copy; 2026 WellSpring Wellness, LLC. All Rights Reserved.</p>
-</div>
-</div>
-</footer>
-<script src="../assets/js/main.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Articles | WellSpring Wellness</title>
+<meta name="description" content="Explore WellSpring Wellness, our approach to hormone, metabolic and skin health, and what to expect at your first visit.">
+<link rel="icon" href="../ws/favicon.png">
+<style>
+@font-face{font-family:Quicksand;src:url(../ws/font.ttf) format("truetype");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}html{--ink:#26302c;--paper:#f6f1e7;--blue:#c5dbe7;--pad:clamp(24px,5vw,100px);scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.5 Quicksand,sans-serif}button,input,select{font:inherit;color:inherit}button,summary{cursor:pointer}a{color:inherit;text-underline-offset:5px}header,footer,nav,.pill,.line{display:flex;align-items:center;justify-content:space-between}header,footer{padding:22px var(--pad);position:relative}.brand img{display:block;width:clamp(155px,14vw,236px)}nav{gap:3.2vw}header a,.pill{text-decoration:none;font-weight:650;font-size:17px}nav a:hover{text-decoration:underline}.pill{background:var(--ink);color:var(--paper);width:fit-content;gap:18px;padding:13px 23px;border-radius:40px;border:0}.pill:after,.line:after{content:'↗';font:20px Arial}.pill:hover{background:#43554c}:focus-visible{outline:3px solid #995038;outline-offset:5px}
+.split{display:grid;grid-template-columns:1fr 1fr}.hero,footer{background:var(--blue)}.copy{padding:clamp(65px,8vw,160px) var(--pad);align-self:center}.photo{position:relative;min-height:48vw}.photo img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:89% 40%}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:550;letter-spacing:-.047em;line-height:1.08}h1{font-size:clamp(54px,5.65vw,116px);margin:3.4vw 0 20px}h2{font-size:clamp(36px,3.55vw,80px);margin-bottom:22px}h3{font-size:clamp(26px,2.3vw,48px);margin-bottom:14px}.tag{text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.15em}.hero p:not(.tag){font-size:clamp(20px,1.7vw,36px);line-height:1.42;max-width:37ch}.copy .pill{margin-top:36px}.section{padding:6.5vw var(--pad)}.visit{align-items:center}.visit img{width:84%;aspect-ratio:1.12;object-fit:cover;object-position:50% 37%}.visit article{padding-left:5vw}.visit .tag,.care .tag{margin-bottom:30px}.line{background:none;border:0;border-bottom:1px solid;padding:0 0 7px;margin-top:26px;gap:35px;font-weight:650;font-size:16px}.line:after{content:'→'}.care{background:var(--ink);color:var(--paper)}.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.topics article{border-top:1px solid #9da7a1;padding-top:24px}.topics p{max-width:34ch}.updates{align-items:center;gap:6vw}.updates article{max-width:440px}footer{font-size:15px;padding-block:36px}footer img{max-width:155px}dialog{overflow-wrap:anywhere;background:var(--paper);color:inherit;padding:36px;border:none;width:min(540px,92%)}dialog::backdrop{background:#26302ca6}dialog p{margin-bottom:16px}dialog h2{font-size:36px}#menu{display:none}form label{display:block}input,select{background:transparent;width:100%;border:none;border-bottom:1px solid;padding:4px 0 8px;margin-bottom:15px;border-radius:0}input[type=checkbox]{width:auto;margin:4px 7px 0 0;accent-color:var(--ink)}.small,small{font-size:15px;display:block}.small{margin:12px 0 20px}small{margin-top:14px}.text{padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:3px}.note{margin-bottom:18px;font-size:16px;font-weight:650}
+@media(max-width:950px){header .pill{display:none}nav{gap:24px}.copy{padding-block:55px}.photo img{object-position:83% center}}
+@media(max-width:760px){header{padding-block:19px;z-index:1}#menu{display:block;background:transparent;border:0;font-size:24px;padding:2px 0 2px 12px}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:14px 24px 32px;align-items:start}nav.open{display:flex;flex-direction:column}.split,.topics{grid-template-columns:1fr}.photo{aspect-ratio:1.17;min-height:0}.photo img{object-position:93% center}.copy{padding:42px 6vw 35px}.tag{font-size:10px}h1{font-size:clamp(38px,11.2vw,66px);margin:24px 0 16px}.hero p:not(.tag){font-size:18px}.copy .pill{margin-top:24px}.section{padding:50px 6vw}.visit img{width:100%;margin-bottom:32px}.visit article{padding:0}.visit .tag{margin-bottom:18px}.topics,.updates{gap:30px}.topics article{padding-top:16px}footer{flex-wrap:wrap;gap:20px;font-size:14px}.pill{font-size:16px}body{font-size:17px}}
+nav{gap:2vw}nav a{font-size:16px}nav a[aria-current],nav a:hover{text-decoration:underline;text-decoration-thickness:2px}.banner{padding:5vw var(--pad);background:var(--blue)}.banner h1,.read h1{margin:16px 0;font-size:clamp(39px,4.8vw,80px);max-width:24ch}.banner p,.read p{max-width:62ch}.read{max-width:840px;margin:auto;padding:55px var(--pad) 80px;box-sizing:content-box;overflow-wrap:anywhere}.read p,.read li{margin:18px 0;line-height:1.65}.read h2,.read h3{font-size:32px;margin:38px 0 12px}.read a,.row a,.stat a{font-weight:650}.row{display:block;color:inherit;text-decoration:none;border-top:1px solid #909d93;padding:32px 0}.row h2{font-size:clamp(27px,3vw,48px);margin:10px 0}.row:hover h2{text-decoration:underline}.row p{max-width:65ch}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:40px}.stat{border-top:1px solid;padding-top:20px}.fig{font-size:46px;letter-spacing:-.04em}.src{margin-top:15px;font-size:16px}.visit p+p{margin-top:20px}.go{margin-top:28px}.inside{max-width:1400px;margin:auto}.inside img{aspect-ratio:1;object-position:center}.list{max-width:1100px;margin:auto}.updates{scroll-margin-top:0}footer{gap:24px;flex-wrap:wrap}.read .tag{font-size:13px}.read+footer{margin-top:24px}summary{font-weight:650;padding:18px 0;font-size:22px}details{border-top:1px solid #89978f}details p{padding-bottom:18px}#nav a{white-space:nowrap}
+@media(max-width:1150px){header .pill{display:none}nav{gap:2vw}}
+@media(max-width:850px){header{flex-wrap:wrap;gap:18px}#menu{display:none}nav,nav.open{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:12px 18px;width:100%;padding:0}nav a{font-size:15px}.banner{padding:40px 6vw}.visit img{width:100%}.hero h1{font-size:clamp(38px,10vw,54px)}}
+@media(min-width:761px) and (max-width:850px){.hero h1{font-size:47px}}
+
+h1,h2,h3{font-weight:500;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(50px,5vw,80px);line-height:1.065}p{text-wrap:pretty}body{line-height:1.45}.hero .copy{padding-block:6vw}.hero .photo{min-height:clamp(550px,48vw,880px)}.banner p{max-width:56ch}.tag,.read .tag{letter-spacing:.13em}.care .line{color:var(--paper);width:fit-content;text-decoration:none}.line:hover{text-decoration:underline}.inside img{object-position:50% 36%}.inside article{padding-left:2vw}.inside p+p{margin-top:22px}.research{padding-block:4vw}.research .stats{padding:0;grid-template-columns:1fr 1fr;gap:32px 6vw}.research .fig{font-weight:550;margin-block:8px}.stat p{max-width:47ch}.research details{padding:10px 0}.research details summary{margin-bottom:12px}.stat .src{font-size:16px}.insight{background:var(--blue)}.insight h2{max-width:25ch}.read,.read a{overflow-wrap:anywhere}.read h1{font-size:clamp(34px,4vw,62px)}.row h2{max-width:32ch}.read .tag,.row .tag{letter-spacing:.07em}.navToggle{display:none}.tag+ h1,.banner h1{margin-top:24px}.updates input:not([type=checkbox]){min-height:38px}.updates .note{font-weight:500}.care a:focus-visible{outline-color:var(--paper)}
+@media(max-width:850px){header{gap:0;justify-content:space-between;align-items:center;position:relative;z-index:4}.navToggle{display:block;font-size:17px;border:0;background:none;padding:10px;font-weight:650}nav#nav{display:none;flex-direction:column;align-items:stretch;padding:12px 0}nav#nav.show{display:flex}nav#nav a{padding:8px 0;font-size:18px;border-top:1px solid #d2cfc4}header{padding-block:12px}.research .stats{grid-template-columns:1fr}.research{padding-block:42px}.inside article{padding-left:0}.hero .copy{padding-block:42px}.hero h1{font-size:44px;line-height:47px}.hero .photo{min-height:0}.banner h1{font-size:41px}.hero .photo img{object-position:88% center}}
+@media(min-width:761px) and (max-width:850px){.hero .photo{min-height:495px}.inside article{padding-left:24px}}
+@media(max-width:360px){.hero h1{font-size:37px;line-height:1.08}.pill{padding-inline:17px}}
+.heroActions{display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;margin-top:30px}.heroActions .pill{margin:0}.heroActions a:last-child{font-size:16px;font-weight:650}.serviceList{max-width:1000px;margin:auto}.serviceList summary{font-size:clamp(22px,2.1vw,32px);font-weight:550;letter-spacing:-.03em}.serviceList details:last-child{border-bottom:1px solid #89978f}.serviceList p{max-width:64ch}.serviceList .tag{margin-bottom:16px}.serviceList details[open] summary{color:#81422e}.serviceList details[open]{padding-bottom:12px}.serviceList summary:focus-visible{outline-offset:-2px}.topics h3{line-height:1.18}.care .topics p{line-height:1.5}.hero .copy p:not(.tag){max-width:39ch}.hero .copy{padding-block:clamp(40px,5vw,100px)}@media(max-width:450px){.heroActions{gap:16px;margin-top:22px}.heroActions .pill{padding-inline:17px;gap:10px}.heroActions a:last-child{font-size:15px}}footer{display:grid;grid-template-columns:1fr auto auto;gap:clamp(30px,6vw,110px);align-items:start;padding-block:48px}.locations h2{margin:0 0 9px;font-size:26px}.locations ul{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,auto);gap:8px 34px;font-size:16px}.footerlinks{display:grid;gap:14px;font-weight:650}@media(max-width:950px){footer{grid-template-columns:1fr auto;gap:32px}.locations{grid-row:2;grid-column:1/-1}.locations ul{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){footer{grid-template-columns:1fr}.locations ul{grid-template-columns:1fr}.footerlinks{display:flex;flex-wrap:wrap;gap:16px 22px}}header{gap:18px;padding-inline:3vw}header .brand img{width:clamp(148px,12vw,204px)}nav#nav{gap:1.25vw}nav#nav a{font-size:15px}header .pill{white-space:nowrap;font-size:15px;padding:12px 17px}.team p+p{margin-top:15px}.city{border-top:1px solid #999f98;display:flex;align-items:center;justify-content:space-between;padding:30px 0;gap:18px;flex-wrap:wrap}.city h2{margin:8px 0 0;font-size:clamp(30px,3vw,54px)}.city a{font-weight:650}footer .locations h2 a{text-decoration:none}footer .locations h2 a:hover{text-decoration:underline}.list>p{max-width:63ch}
+@media(max-width:1380px){header .pill{display:none}}@media(max-width:1120px){header{padding:14px 5vw;flex-wrap:wrap;gap:0}.navToggle{display:block}nav#nav{display:none;width:100%;align-items:stretch;flex-direction:column;gap:0;position:static;padding:12px 0}nav#nav.show{display:flex}nav#nav a{padding:11px 0;border-top:1px solid #ccc}}
+.split>* , .topics>*,footer>*,.stats>*{min-width:0}
+.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero .photo{width:100%;overflow:hidden}
+.hero .photo img{display:block;inset:0}
+.heroActions a:last-child,.city a{display:inline-flex;min-height:44px;align-items:center}
+header .navToggle{min-height:44px}
+header a,button,summary,.city a,.heroActions a{touch-action:manipulation}
+.navToggle:focus-visible,nav a:focus-visible{outline-offset:1px}
+.hero .pill,.pill{max-width:100%}
+.updates input[type=checkbox]{width:19px;height:19px;vertical-align:middle;margin:0 6px 2px 0;flex-shrink:0}
+.updates input:not([type=checkbox]){min-height:44px;font-size:18px}
+.updates .small{padding:8px 0;cursor:pointer}
+.updates small,.updates form,.banner,.topics,.read,.row,.city,.stat,footer{overflow-wrap:anywhere}
+.updates .text{padding:10px 0}
+dialog{max-height:86dvh;overflow-y:auto}
+.view:focus{outline:none}
+.skip{position:absolute;top:-200px;left:12px;z-index:20;background:var(--paper);padding:12px}
+.skip:focus{top:10px}
+@media(max-width:760px){
+ .split{display:block}.hero .photo{aspect-ratio:auto;height:85vw}
+ .hero .copy{padding-block:34px}.heroActions{row-gap:12px}
+ .updates article{margin-bottom:30px}
+ .topics,.research .stats{grid-template-columns:minmax(0,1fr)}
+ .inside img,.visit img{display:block}
+ .footerlinks a{padding:10px 0}
+ .hero .copy .tag{font-size:10px;letter-spacing:.1em}
+ .hero .copy p:not(.tag){font-size:18px}
+ .hero .copy h1{font-size:clamp(36px,11vw,46px);line-height:1.08}
+ .banner h1{font-size:clamp(33px,9.9vw,41px)}
+ dialog{padding:24px}
+}
+@media(max-width:389px){.heroActions{gap:8px 15px}.heroActions .pill{padding-inline:15px;font-size:15px}.heroActions a:last-child{font-size:14px}}
+@media(max-width:1120px){nav#nav a{min-height:46px}nav#nav.show{max-height:calc(100dvh - 75px);overflow-y:auto}}
+@media(min-width:1121px){nav#nav{flex-wrap:wrap;justify-content:center;row-gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><noscript><style>nav#nav{display:flex}.navToggle{display:none}.heroActions{display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;margin-top:30px}.heroActions .pill{margin:0}.heroActions a:last-child{font-size:16px;font-weight:650}.serviceList{max-width:1000px;margin:auto}.serviceList summary{font-size:clamp(22px,2.1vw,32px);font-weight:550;letter-spacing:-.03em}.serviceList details:last-child{border-bottom:1px solid #89978f}.serviceList p{max-width:64ch}.serviceList .tag{margin-bottom:16px}.serviceList details[open] summary{color:#81422e}.serviceList details[open]{padding-bottom:12px}.serviceList summary:focus-visible{outline-offset:-2px}.topics h3{line-height:1.18}.care .topics p{line-height:1.5}.hero .copy p:not(.tag){max-width:39ch}.hero .copy{padding-block:clamp(40px,5vw,100px)}@media(max-width:450px){.heroActions{gap:16px;margin-top:22px}.heroActions .pill{padding-inline:17px;gap:10px}.heroActions a:last-child{font-size:15px}}footer{display:grid;grid-template-columns:1fr auto auto;gap:clamp(30px,6vw,110px);align-items:start;padding-block:48px}.locations h2{margin:0 0 9px;font-size:26px}.locations ul{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,auto);gap:8px 34px;font-size:16px}.footerlinks{display:grid;gap:14px;font-weight:650}@media(max-width:950px){footer{grid-template-columns:1fr auto;gap:32px}.locations{grid-row:2;grid-column:1/-1}.locations ul{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){footer{grid-template-columns:1fr}.locations ul{grid-template-columns:1fr}.footerlinks{display:flex;flex-wrap:wrap;gap:16px 22px}}</style></noscript></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../index.html"><img src="../ws/logo.png" alt="WellSpring Wellness home"></a>
+
+<button class="navToggle" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav aria-label="Main" id="nav"><a href="../index.html">Home</a><a href="../approach/index.html">Our Approach</a><a href="../services/index.html">Areas of Care</a><a href="../first-visit/index.html">Your First Visit</a><a href="../about/index.html">About Us</a><a href="../locations/index.html">Locations</a><a href="../insights/index.html" aria-current="page">Insights</a><a href="../contact/index.html">Contact</a></nav><a class="pill" href="../contact/index.html">Join the interest list</a></header>
+<main id="main" tabindex="-1"><section class="banner"><p class="tag">The WellSpring Journal</p><h1>Articles</h1><p>Read about changes you might notice at different ages and questions you can bring to your next visit.</p></section><section class="section list">{% assign entries = site.posts | uniq: 'title' %}{% for post in entries %}<a class="row" href="{{ post.url | relative_url }}"><p class="tag">{{ post.date | date: '%B %-d, %Y' }}{% if post.author %} · By {{ post.author | escape }}{% endif %}</p><h2>{{ post.title | escape }} →</h2><p>{{ post.summary | escape }}</p></a>{% endfor %}<a class="row" href="https://wellspringwellnessgroup.com/journal/womens-health-gap/"><p class="tag">October 28, 2026 · Archive</p><h2>The women's health gap starts in the mid-30s →</h2><p>Women spend more of their lives in poor health than men, and much of that gap opens in midlife. This post covers the research and how earlier care works.</p></a><a class="row" href="https://wellspringwellnessgroup.com/journal/aging-you-can-see/"><p class="tag">October 28, 2026 · Archive</p><h2>What visible aging says about your health →</h2><p>How old you look can carry information about your health. This post covers the studies and the habits that protect both your skin and your long-term health.</p></a></section></main>
+<footer><a class="brand" href="../index.html"><img src="../ws/logo.png" alt="WellSpring Wellness home"></a><section class="locations" aria-label="Locations"><h2><a href="../locations/index.html">Locations</a></h2><p class="tag">Coming soon</p><ul><li>Pensacola, Florida</li><li>Birmingham, Alabama</li><li>Doral, Florida</li><li>Coral Gables, Florida</li></ul></section><div class="footerlinks"><a href="../research/index.html">Research</a><a href="../journal/index.html">Articles</a><a href="../contact/index.html">Contact</a></div></footer>
+<dialog id="privacy" aria-labelledby="pt"><h2 id="pt">Your information</h2><p>Your email app will open a draft addressed to livewell@wellspringwellnessgroup.com. Send the draft to ask WellSpring to add your name, email address and area to the opening list. To unsubscribe, reply to an update with “Unsubscribe.” Please leave out medical information. This form cannot request care or book an appointment.</p><button class="pill" data-close>Close</button></dialog>
+<script>document.querySelectorAll('form').forEach(form=>form.addEventListener('input',()=>{form.querySelector('[role=status]').textContent=''}));
+document.querySelectorAll('[data-city]').forEach(link=>{let city=link.dataset.city;if(document.querySelector('.view')){link.addEventListener('click',()=>{document.querySelector('#contact input[name=area]').value=city})}else{link.href+='?area='+encodeURIComponent(city)}});
+const chosen=new URLSearchParams(location.search).get('area');if(chosen&&document.querySelector('input[name=area]'))document.querySelector('input[name=area]').value=chosen.slice(0,80);
+
+const toggle=document.querySelector('.navToggle'),navigation=document.getElementById('nav');
+function setMenu(show){toggle.setAttribute('aria-expanded',String(show));toggle.textContent=show?'Close ×':'Menu ☰';navigation.classList.toggle('show',show)}
+toggle.onclick=()=>setMenu(!navigation.classList.contains('show'));
+navigation.onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+window.matchMedia('(min-width:1121px)').addEventListener('change',()=>setMenu(false));
+document.addEventListener('click',e=>{if(!e.target.closest('header'))setMenu(false)});
+window.addEventListener('pageshow',()=>setMenu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('show')){setMenu(false);toggle.focus()}});
+function setPage(){if(!document.querySelector('.view'))return;setMenu(false);let key=location.hash.slice(1)||'home';let page=document.getElementById(key);if(!page)return;
+document.title=(page.querySelector('h1,h2')?.innerText||'Opening updates').replaceAll('\n',' ')+' | WellSpring Wellness';
+navigation.querySelectorAll('a').forEach(link=>{if(link.hash===(['journal','research'].includes(key)||page.querySelector('.read')?'#insights':'#'+key))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+requestAnimationFrame(()=>{window.scrollTo(0,0);page.setAttribute('tabindex','-1');page.focus({preventScroll:true})})}
+window.addEventListener('hashchange',setPage);if(document.querySelector('.view'))setPage();
+
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.preventDefault();document.getElementById(b.dataset.open).showModal()});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(const form of document.querySelectorAll('form'))form.onsubmit=e=>{e.preventDefault();if(!e.target.reportValidity())return;const f=new FormData(e.target);const body='Please add me to the WellSpring Wellness opening email list. I agree to receive opening news by email.\n\nFirst name: '+f.get('firstName')+'\nEmail: '+f.get('email')+'\nArea: '+f.get('area').trim();e.target.querySelector('[role=status]').textContent='Send the draft in your email app to finish signing up. If no draft appeared, use the email address below.';window.location.href='mailto:livewell@wellspringwellnessgroup.com?subject=WellSpring%20opening%20updates&body='+encodeURIComponent(body)};
+</script></body></html>
