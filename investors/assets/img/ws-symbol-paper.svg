@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="265.47793579" height="154.88189223" viewBox="267.26089478 242.55908677 265.47793579 154.88189223" role="img" aria-labelledby="logo-title" preserveAspectRatio="xMidYMid meet">
+  <title id="logo-title">WellSpring designer symbol</title>
+  <desc>Original designer PDF vector curves, directly extracted without raster tracing. Outlined artwork, no live fonts. Approved library colors; only the detached upper stroke carries a seasonal accent.</desc>
+  <g id="body-outlines" fill="#F6F1E7">
+    <path transform="matrix(1,0,0,-1,267.2609,289.8504)" d="M0 0C0 0 14.56 1.513 29.687 1.513 44.814 1.513 61.642-6.24 78.282-32.145 94.922-58.05 106.267-73.744 121.583-75.635L94.922-105.511C94.922-105.511 64.479-65.046 41.221-32.523 17.963 0 0 0 0 0" id="designer-path-02" />
+    <path transform="matrix(1,0,0,-1,344.0302,289.4723)" d="M0 0C0 0 6.807 1.324 19.476 1.324 32.145 1.324 44.111-1.236 55.213-16.703 65.934-31.637 73.744-41.599 73.744-41.599L53.701-65.235C53.701-65.235 28.615-28.3 19.413-17.963 10.211-7.627 0 0 0 0" id="designer-path-03" />
+    <path transform="matrix(1,0,0,-1,378.8222,397.44099)" d="M0 0H26.976C37.313 0 48.911 11.093 62.525 30.506 76.139 49.919 100.342 78.408 113.956 90.51 113.956 90.51 76.643 89.249 50.675 60.004 24.707 30.758 0 0 0 0" id="designer-path-04" />
+  </g>
+  <g id="detached-upper-stroke" fill="#F6F1E7">
+    <path transform="matrix(1,0,0,-1,423.4468,326.3442)" d="M0 0C0 0 18.152 16.072 51.432 27.985 84.711 39.897 100.594 55.213 109.292 83.009 45.57 90.384 16.072 43.868 0 0" id="designer-path-01" />
+  </g>
+</svg>
